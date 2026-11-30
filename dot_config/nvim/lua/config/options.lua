@@ -27,7 +27,7 @@ opt.foldlevelstart = 99
 opt.foldminlines = 3
 opt.helpheight = 12 -- Minimum height of the help window
 opt.linebreak = true -- Only break lines between punctuation and white space
-opt.listchars:append({ precedes = "«", extends = "»" }) -- Text beyond horizontal window boundaries
+opt.listchars:append({ tab = "  ", precedes = "«", extends = "»" }) -- Change the way whitespace is displayed
 opt.mousemodel = "extend"
 opt.relativenumber = false -- Relative line numbers
 opt.shell = "bash" -- Shell to use for ! and :! commands
