@@ -51,6 +51,18 @@ return {
             },
           },
         },
+        clangd = {
+          -- LazyVim's clangd extra includes "Makefile", so the nearest
+          -- subdirectory Makefile (e.g. linux/arch/arm64) became the root
+          root_markers = {
+            "compile_commands.json",
+            "compile_flags.txt",
+            "configure.ac", -- AutoTools
+            "meson.build",
+            "build.ninja",
+            ".git",
+          },
+        },
         dockerls = {},
         html = {},
         marksman = {},
