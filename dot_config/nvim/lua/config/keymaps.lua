@@ -109,7 +109,7 @@ end, { desc = "Reflow comment" })
 -- matches (e.g. a declaration and a definition); fallback for when gd
 -- (LSP) can't resolve a cross-file definition
 map("n", "gy", "g<C-]>", { desc = "Goto Definition (ctags)" })
--- map("x", "g=", [[<Esc><Cmd>s/\%V.*\%V./\=eval("TODO")<CR>]], { desc = "Evaluate expression" })
+map("x", "g=", [[<Esc><Cmd>s/\%V.*\%V./\=eval(submatch(0))/<CR>]], { desc = "Evaluate expression" })
 
 map("t", "<esc><esc>", "<c-\\><c-n>", { desc = "Enter Normal Mode" })
 
