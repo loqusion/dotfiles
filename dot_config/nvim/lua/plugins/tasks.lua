@@ -49,27 +49,29 @@ return {
       "OverseerOpen",
       "OverseerClose",
       "OverseerToggle",
-      "OverseerSaveBundle",
-      "OverseerLoadBundle",
-      "OverseerDeleteBundle",
-      "OverseerRunCmd",
       "OverseerRun",
-      "OverseerInfo",
-      "OverseerBuild",
-      "OverseerQuickAction",
+      "OverseerShell",
       "OverseerTaskAction",
-      "OverseerClearCache",
     },
     keys = {
       { "<leader>ru", "<cmd>OverseerToggle<cr>", desc = "Task list" },
       { "<leader>rr", "<cmd>OverseerRun<cr>", desc = "Run task" },
-      { "<leader>rb", "<cmd>OverseerBuild<cr>", desc = "Run task (build)" },
-      { "<leader>rc", "<cmd>OverseerRunCmd<cr>", desc = "Run task (command)" },
-      { "<leader>ra", "<cmd>OverseerQuickAction<cr>", desc = "Action (recent task)" },
+      { "<leader>rc", ":OverseerShell ", desc = "Run task (command)" },
+      {
+        "<leader>ra",
+        function()
+          local overseer = require("overseer")
+          local tasks = overseer.list_tasks({ sort = require("overseer.task_list").sort_newest_first })
+          if vim.tbl_isempty(tasks) then
+            vim.notify("No tasks found", vim.log.levels.WARN)
+          else
+            overseer.run_action(tasks[1])
+          end
+        end,
+        desc = "Action (recent task)",
+      },
       { "<leader>rA", "<cmd>OverseerTaskAction<cr>", desc = "Action" },
-      { "<leader>ri", "<cmd>OverseerInfo<cr>", desc = "Overseer info" },
-      { "<leader>rl", "<cmd>OverseerLoadBundle<cr>", desc = "Load Bundle" },
-      { "<leader>rs", "<cmd>OverseerSaveBundle<cr>", desc = "Save Bundle" },
+      { "<leader>ri", "<cmd>checkhealth overseer<cr>", desc = "Overseer info" },
     },
     ---@type overseer.Config
     opts = {
