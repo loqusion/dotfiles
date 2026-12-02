@@ -75,30 +75,16 @@ return {
     },
     ---@type overseer.Config
     opts = {
-      templates = { "builtin", "loqusion" },
-      strategy = {
-        "toggleterm",
+      disable_template_modules = {
+        "overseer.template.loqusion.cpp_build",
       },
       task_list = {
-        bindings = {
+        keymaps = {
           ["<C-j>"] = false,
           ["<C-k>"] = false,
-          ["<C-l>"] = false,
-          ["<C-h>"] = false,
-          ["["] = false,
-          ["]"] = false,
-          L = "IncreaseDetail",
-          H = "DecreaseDetail",
-          ["<C-[>"] = "DecreaseWidth",
-          ["<C-]>"] = "IncreaseWidth",
         },
       },
       form = {
-        win_opts = {
-          winblend = 0,
-        },
-      },
-      confirm = {
         win_opts = {
           winblend = 0,
         },
