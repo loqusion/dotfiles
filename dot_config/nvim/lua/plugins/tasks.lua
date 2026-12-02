@@ -53,6 +53,35 @@ return {
       "OverseerShell",
       "OverseerTaskAction",
     },
+    init = function()
+      -- Asynchronous :make, like vim-dispatch's :Make (overseer doc/recipes.md)
+      vim.api.nvim_create_user_command("Make", function(params)
+        -- Insert args at the '$*' in the makeprg
+        local cmd, num_subs = vim.o.makeprg:gsub("%$%*", params.args)
+        if num_subs == 0 then
+          cmd = cmd .. " " .. params.args
+        end
+        local task = require("overseer").new_task({
+          cmd = vim.fn.expandcmd(cmd),
+          components = {
+            {
+              "on_output_quickfix",
+              open_on_match = not params.bang,
+              items_only = true,
+              close = true,
+              open_height = 8,
+              errorformat = vim.o.errorformat,
+            },
+            "default",
+          },
+        })
+        task:start()
+      end, {
+        desc = "Run your makeprg as an Overseer task",
+        nargs = "*",
+        bang = true,
+      })
+    end,
     keys = {
       { "<leader>ru", "<cmd>OverseerToggle<cr>", desc = "Task list" },
       { "<leader>rr", "<cmd>OverseerRun<cr>", desc = "Run task" },
@@ -72,6 +101,7 @@ return {
       },
       { "<leader>rA", "<cmd>OverseerTaskAction<cr>", desc = "Action" },
       { "<leader>ri", "<cmd>checkhealth overseer<cr>", desc = "Overseer info" },
+      { "<leader>rm", "<cmd>Make<cr>", desc = "Run make" },
     },
     ---@type overseer.Config
     opts = {
