@@ -493,6 +493,7 @@ return {
           "dashboard",
           "snacks_terminal",
           "toggleterm",
+          "claudecode",
         },
       },
       ignore = {
