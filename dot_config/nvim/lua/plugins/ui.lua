@@ -247,8 +247,8 @@ return {
     opts = function(_, opts)
       opts.themes = {} -- required, or else neovim goes apeshit
       local palette = require("utils.palette")
-      if #palette.colorscheme > 0 then
-        vim.tbl_deep_extend("force", opts, {
+      if not vim.tbl_isempty(palette.colorscheme) then
+        opts = vim.tbl_deep_extend("force", opts, {
           themes = {
             markdown = { colorscheme = palette.colorscheme.secondary },
             ["markdown.mdx"] = { colorscheme = palette.colorscheme.secondary },

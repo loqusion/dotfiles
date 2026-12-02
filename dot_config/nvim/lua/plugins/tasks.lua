@@ -130,7 +130,7 @@ return {
     "nvim-neotest/neotest",
     dependencies = { "stevearc/overseer.nvim" },
     opts = function(_, opts)
-      vim.tbl_deep_extend("force", opts, {
+      return vim.tbl_deep_extend("force", opts, {
         consumers = { overseer = require("neotest.consumers.overseer") },
       })
     end,
