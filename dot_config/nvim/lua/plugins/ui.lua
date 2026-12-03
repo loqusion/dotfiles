@@ -240,26 +240,6 @@ return {
     end,
   },
 
-  -- style windows with different colorschemes
-  {
-    "folke/styler.nvim",
-    event = "VeryLazy",
-    opts = function(_, opts)
-      opts.themes = {} -- required, or else neovim goes apeshit
-      local palette = require("utils.palette")
-      if not vim.tbl_isempty(palette.colorscheme) then
-        opts = vim.tbl_deep_extend("force", opts, {
-          themes = {
-            markdown = { colorscheme = palette.colorscheme.secondary },
-            ["markdown.mdx"] = { colorscheme = palette.colorscheme.secondary },
-            help = { colorscheme = palette.colorscheme.tertiary, background = "dark" },
-          },
-        })
-      end
-      return opts
-    end,
-  },
-
   -- fun screensavers
   {
     "folke/drop.nvim",
