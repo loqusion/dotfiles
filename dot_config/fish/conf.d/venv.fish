@@ -1,6 +1,8 @@
 # Based on https://gist.github.com/bastibe/c0950e463ffdfdfada7adf149ae77c6f
 # and https://gist.github.com/tommyip/cf9099fa6053e30247e5d0318de2fb9e
 
+return
+
 function __venv_echo
     echo "venv: $argv" >&2
 end
