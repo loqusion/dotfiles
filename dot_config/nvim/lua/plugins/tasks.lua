@@ -114,6 +114,14 @@ return {
     },
     ---@type overseer.Config
     opts = {
+      component_aliases = {
+        default = {
+          "on_exit_set_status",
+          "on_complete_notify",
+          -- Dispose successful tasks without requiring them to be viewed first
+          { "on_complete_dispose", require_view = { "FAILURE" }, timeout = 30 },
+        },
+      },
       disable_template_modules = {
         "overseer.template.loqusion.cpp_build",
       },
