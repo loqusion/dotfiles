@@ -75,6 +75,15 @@ return {
             "default",
           },
         })
+        -- Jump to the first error like :make (bang skips it, like :make!)
+        task:subscribe("on_complete", function()
+          local qf = vim.fn.getqflist({ context = 0, size = 0 })
+          -- Only jump if the qf list is still ours (async: something else may have replaced it)
+          if not params.bang and qf.context == task.id and qf.size > 0 then
+            vim.cmd("cfirst")
+          end
+          return true -- unsubscribe
+        end)
         task:start()
       end, {
         desc = "Run your makeprg as an Overseer task",
