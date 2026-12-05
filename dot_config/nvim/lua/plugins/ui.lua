@@ -293,6 +293,7 @@ return {
   {
     -- "akinsho/bufferline.nvim",
     "loqusion/bufferline.nvim",
+    enabled = false,
     dev = true,
     keys = {
       { "<leader>br", false },
