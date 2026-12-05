@@ -80,6 +80,7 @@ require("lazy").setup({
     { import = "plugins.extras.coding.comment", enabled = false },
     { import = "plugins.extras.coding.surround", enabled = true },
     { import = "plugins.extras.dap" },
+    { import = "plugins.extras.editor.harpoon" },
     { import = "plugins.extras.editor.neorg", enabled = false },
     { import = "plugins.extras.editor.telescope" },
     { import = "plugins.extras.formatting" },
