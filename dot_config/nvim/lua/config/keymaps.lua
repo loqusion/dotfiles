@@ -92,6 +92,13 @@ map("n", "l", l, { desc = "which_key_ignore" })
 
 map("n", "gV", "v`[o`]", { desc = "Switch to VISUAL using last insertion/yank" })
 
+-- Join lines without moving the cursor
+map("n", "J", function()
+  local view = vim.fn.winsaveview()
+  vim.cmd("normal! " .. vim.v.count1 .. "J")
+  vim.fn.winrestview(view)
+end, { desc = "which_key_ignore" })
+
 map({ "n", "x" }, "<M-w>", function()
   -- suppress "N fewer lines" message
   local report = vim.o.report
