@@ -100,11 +100,16 @@ return {
 
       table.insert(opts.sections.lualine_x, 3, { "overseer" })
 
-      -- Only show diagnostics if they are enabled
       for _, component in ipairs(opts.sections.lualine_c) do
         if component[1] == "diagnostics" then
+          -- Only show diagnostics if they are enabled
           component.cond = function()
             return vim.diagnostic.is_enabled({ bufnr = 0 })
+          end
+        elseif component[1] == "filetype" or (type(component[1]) == "function" and not component.cond) then
+          -- Hide filetype icon and path (LazyVim's `pretty_path`) in the harpoon menu
+          component.cond = function()
+            return vim.bo.filetype ~= "harpoon"
           end
         end
       end
