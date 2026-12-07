@@ -25,6 +25,12 @@ return {
           end
         end,
       },
+      {
+        -- Harpoon only updates `_index` in next()/prev(), so direct selections would desync H/L
+        SELECT = function(cx)
+          cx.list._index = cx.idx
+        end,
+      },
       harpoon_extensions.builtins.highlight_current_file(),
       harpoon_extensions.builtins.navigate_with_number(),
     }
