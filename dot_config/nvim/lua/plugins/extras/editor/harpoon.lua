@@ -39,5 +39,16 @@ return {
     for _, extension in ipairs(extensions) do
       harpoon:extend(extension)
     end
+
+    vim.api.nvim_create_autocmd("FileType", {
+      pattern = "harpoon",
+      callback = function(args)
+        vim.schedule(function()
+          if vim.api.nvim_buf_is_valid(args.buf) then
+            vim.bo[args.buf].textwidth = 0
+          end
+        end)
+      end,
+    })
   end,
 }
