@@ -80,6 +80,28 @@ return {
     config = true,
   },
 
+  -- fugitive
+  {
+    "tpope/vim-fugitive",
+    cmd = {
+      "G",
+      "Git",
+      "Gdiffsplit",
+      "Gread",
+      "Gwrite",
+      "Ggrep",
+      "GMove",
+      "GDelete",
+      "GRemove",
+      "GRename",
+      "Glgrep",
+      "Gedit",
+      "Gsplit",
+      "Gvsplit",
+      "Gtabedit",
+    },
+  },
+
   -- toggle git blame annotations
   {
     "f-person/git-blame.nvim",
