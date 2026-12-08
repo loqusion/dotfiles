@@ -548,8 +548,28 @@ return {
 
   -- display a character as the colorcolumn
   {
-    "xiyaowong/virtcolumn.nvim",
+    "lukas-reineke/virt-column.nvim",
     event = "VeryLazy",
+    opts = {
+      char = "▕",
+      highlight = "VirtColumn",
+    },
+    config = function(_, opts)
+      -- virt-column clears ColorColumn, so copy its color first
+      local function set_hl()
+        local bg = vim.api.nvim_get_hl(0, { name = "ColorColumn", link = false }).bg
+        if bg then
+          vim.api.nvim_set_hl(0, "VirtColumn", { fg = bg })
+        end
+      end
+      set_hl()
+      -- must be registered before setup() so it runs before virt-column's own ColorScheme autocmd
+      vim.api.nvim_create_autocmd("ColorScheme", {
+        group = vim.api.nvim_create_augroup("virt_column_hl", {}),
+        callback = set_hl,
+      })
+      require("virt-column").setup(opts)
+    end,
   },
 
   -- forever undo
