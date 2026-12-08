@@ -45,9 +45,27 @@ return {
     opts = function(_, opts)
       local actions = require("telescope.actions")
 
+      -- Open the selected file with the system's default program
+      local function system_open(prompt_bufnr)
+        local entry = require("telescope.actions.state").get_selected_entry()
+        local path = entry and (entry.path or entry.filename)
+        if not path or not vim.uv.fs_stat(path) then
+          return
+        end
+        actions.close(prompt_bufnr)
+        local _, err = vim.ui.open(path)
+        if err then
+          vim.notify(err, vim.log.levels.ERROR)
+        end
+      end
+
       -- Restore defaults
       opts.defaults.mappings.i["<C-f>"] = actions.preview_scrolling_left
       opts.defaults.mappings.i["<C-b>"] = nil
+
+      -- Not <C-o>: octo.nvim's pickers use it to checkout PRs and rerun workflows
+      opts.defaults.mappings.i["<M-o>"] = system_open
+      opts.defaults.mappings.n["gx"] = system_open
     end,
   },
 
