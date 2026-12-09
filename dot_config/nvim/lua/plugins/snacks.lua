@@ -14,6 +14,11 @@ return {
           duration = { step = 15, total = 50 },
         },
       },
+      scope = {
+        keys = {
+          jump = { ["[i"] = false, ["]i"] = false },
+        },
+      },
       picker = {
         sources = {
           git_log_line = {
