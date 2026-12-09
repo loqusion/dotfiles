@@ -26,7 +26,11 @@ return {
         end,
       },
       {
-        -- Harpoon only updates `_index` in next()/prev(), so direct selections would desync H/L
+        -- Harpoon only updates `_index` in next()/prev(), so adds and direct
+        -- selections would desync H/L
+        ADD = function(cx)
+          cx.list._index = cx.idx
+        end,
         SELECT = function(cx)
           cx.list._index = cx.idx
         end,
