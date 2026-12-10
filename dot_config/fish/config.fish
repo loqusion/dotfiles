@@ -22,7 +22,7 @@ fish_add_path -gmP ~/.local/bin
 
 set -U fish_greeting ""
 
-set -Ux LESS -rQM
+set -Ux LESS -RQM
 # Only page through nvim when stdout is a terminal; otherwise emit plain text
 set -Ux MANPAGER "sh -c 'if [ -t 1 ]; then exec nvim +Man!; else exec col -bx; fi'"
 
