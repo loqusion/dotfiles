@@ -43,6 +43,17 @@ return {
     "coder/claudecode.nvim",
     dependencies = { "folke/snacks.nvim" },
     init = function()
+      -- With 'nowrap', the wheel scrolls Claude sideways. Neovim's default
+      -- TermOpen handler sets nowrap after Snacks applies `wo`; undo that.
+      vim.api.nvim_create_autocmd("TermOpen", {
+        group = group,
+        callback = function(ev)
+          if vim.bo[ev.buf].filetype == "claudecode" then
+            vim.wo[0][0].wrap = true
+          end
+        end,
+      })
+
       -- Claude's terminal can be scrolled past its last line by the mouse wheel
       -- while unfocused; snap it back. Runs only when Claude's own window scrolls.
       vim.api.nvim_create_autocmd("FileType", {
@@ -103,6 +114,8 @@ return {
       terminal = {
         provider = "snacks",
         snacks_win_opts = {
+          -- Snacks defaults to nowrap; this also covers re-shown windows (see TermOpen above).
+          wo = { wrap = true },
           keys = {
             term_normal = false,
             claude_esc = { "<Esc>", "<Esc>", mode = "t", expr = true, nowait = true, desc = "Esc to Claude" },
