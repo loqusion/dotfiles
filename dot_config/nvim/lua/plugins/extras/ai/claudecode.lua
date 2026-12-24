@@ -8,6 +8,12 @@ return {
     opts = {
       terminal = {
         provider = "snacks",
+        snacks_win_opts = {
+          keys = {
+            term_normal = false,
+            claude_esc = { "<Esc>", "<Esc>", mode = "t", expr = true, nowait = true, desc = "Esc to Claude" },
+          },
+        },
       },
     },
     keys = {
