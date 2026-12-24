@@ -61,6 +61,43 @@ return {
           end
         end,
       })
+
+      -- Dragging a window border with the mouse leaves terminal mode (Neovim
+      -- replays the click in Normal mode). Go back in on button release, not
+      -- mid-drag: back in terminal mode, the rest of the drag would be
+      -- forwarded to Claude as a text selection and the resize would stop.
+      local resized = false
+      vim.api.nvim_create_autocmd("WinResized", {
+        group = group,
+        callback = function()
+          local win = vim.api.nvim_get_current_win()
+          if
+            vim.bo.filetype == "claudecode"
+            and vim.api.nvim_get_mode().mode == "nt"
+            and vim.tbl_contains(vim.v.event.windows, win)
+          then
+            resized = true
+          end
+        end,
+      })
+      vim.api.nvim_create_autocmd("FileType", {
+        group = group,
+        pattern = "claudecode",
+        callback = function(ev)
+          vim.keymap.set("n", "<Plug>(claude-reinsert)", function()
+            if resized then
+              resized = false
+              vim.cmd.startinsert()
+            end
+          end, { buffer = ev.buf })
+          vim.keymap.set(
+            "n",
+            "<LeftRelease>",
+            "<LeftRelease><Plug>(claude-reinsert)",
+            { buffer = ev.buf, remap = true }
+          )
+        end,
+      })
     end,
     opts = {
       terminal = {
