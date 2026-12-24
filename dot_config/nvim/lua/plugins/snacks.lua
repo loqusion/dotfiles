@@ -9,6 +9,14 @@ return {
       { "<leader>n", function() Snacks.notifier.show_history() end, desc = "Notification History" },
     },
     opts = {
+      styles = {
+        lazygit = {
+          keys = {
+            term_normal = false,
+            lazygit_esc = { "<Esc>", "<Esc>", mode = "t", expr = true, desc = "Esc to lazygit" },
+          },
+        },
+      },
       scroll = {
         animate = {
           duration = { step = 15, total = 50 },
