@@ -5,7 +5,11 @@ return {
   {
     "coder/claudecode.nvim",
     dependencies = { "folke/snacks.nvim" },
-    opts = {},
+    opts = {
+      terminal = {
+        provider = "snacks",
+      },
+    },
     keys = {
       { "<leader>a", "", desc = "+ai", mode = { "n", "v" } },
       { "<leader>aA", "<cmd>ClaudeCode<cr>", desc = "Toggle Claude" },
