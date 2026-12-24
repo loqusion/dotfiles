@@ -178,14 +178,6 @@ end, { desc = "which_key_ignore" })
 
 map("n", "<leader>cR", Utils.runlua, { desc = "Run Lua" })
 
-map("n", "<leader>gC", function()
-  Snacks.terminal({
-    "lazygit",
-    ("--git-dir=%s"):format(vim.env.DOTBARE_DIR),
-    ("--work-tree=%s"):format(vim.env.DOTBARE_TREE),
-  }, { cwd = vim.env.HOME, esc_esc = false, ctrl_hjkl = false })
-end, { desc = "Lazygit (dotfiles)" })
-
 map("n", "<leader>uI", function()
   vim.treesitter.inspect_tree()
 end, { desc = "Inspect Tree" })
