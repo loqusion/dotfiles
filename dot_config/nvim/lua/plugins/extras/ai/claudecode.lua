@@ -1,10 +1,67 @@
 ---@module 'lazy'
 
+local group = vim.api.nvim_create_augroup("claudecode_scroll_pin", { clear = true })
+
+local function pin(win)
+  if not vim.api.nvim_win_is_valid(win) then
+    return
+  end
+  local buf = vim.api.nvim_win_get_buf(win)
+  local top = math.max(1, vim.api.nvim_buf_line_count(buf) - vim.api.nvim_win_get_height(win) + 1)
+  if vim.fn.getwininfo(win)[1].topline > top then
+    vim.api.nvim_win_call(win, function()
+      vim.fn.winrestview({ topline = top })
+    end)
+  end
+end
+local watched = {}
+local function watch(win)
+  if watched[win] then
+    return
+  end
+  watched[win] = vim.api.nvim_create_autocmd("WinScrolled", {
+    group = group,
+    pattern = tostring(win),
+    callback = function()
+      pin(win)
+    end,
+  })
+  vim.api.nvim_create_autocmd("WinClosed", {
+    group = group,
+    pattern = tostring(win),
+    once = true,
+    callback = function()
+      pcall(vim.api.nvim_del_autocmd, watched[win])
+      watched[win] = nil
+    end,
+  })
+end
+
 ---@type LazySpec[]
 return {
   {
     "coder/claudecode.nvim",
     dependencies = { "folke/snacks.nvim" },
+    init = function()
+      -- Claude's terminal can be scrolled past its last line by the mouse wheel
+      -- while unfocused; snap it back. Runs only when Claude's own window scrolls.
+      vim.api.nvim_create_autocmd("FileType", {
+        group = group,
+        pattern = "claudecode",
+        callback = function(ev)
+          vim.api.nvim_create_autocmd("BufWinEnter", {
+            group = group,
+            buffer = ev.buf,
+            callback = function()
+              watch(vim.api.nvim_get_current_win())
+            end,
+          })
+          for _, win in ipairs(vim.fn.win_findbuf(ev.buf)) do
+            watch(win)
+          end
+        end,
+      })
+    end,
     opts = {
       terminal = {
         provider = "snacks",
