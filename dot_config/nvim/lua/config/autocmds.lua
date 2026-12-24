@@ -133,6 +133,16 @@ vim.api.nvim_create_autocmd("SafeState", {
   end,
 })
 
+-- Disable matchparen in terminal buffers. It pins MatchParen highlights to fixed
+-- positions, and terminal output never fires the events that clear them, so TUIs
+-- like Claude Code end up with stray highlighted cells.
+vim.api.nvim_create_autocmd("TermOpen", {
+  group = Utils.augroup("terminal_no_matchparen"),
+  callback = function(event)
+    vim.bo[event.buf].matchpairs = ""
+  end,
+})
+
 -- clear lazyvim autocmds
 vim.api.nvim_clear_autocmds({ group = "lazyvim_json_conceal" })
 vim.api.nvim_clear_autocmds({ group = "lazyvim_wrap_spell" })
